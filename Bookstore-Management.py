@@ -35,5 +35,19 @@ Quantity: {details['quantity']}
 ----------------------------
 """)
          
+def search_books():
+     book_id = input("Enter Book ID to search: ")
+     if book_id in books:
+         book = books[book_id]
+         print(f"""
+Title: {book['title']}
+Author: {book['author']}
+Price: {book['price']}
+Quantity: {book['quantity']}
+""")
+     else:
+         print("Book not found!")
+
 add_books()
 view_books()
+search_books()
