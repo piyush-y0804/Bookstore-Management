@@ -48,6 +48,24 @@ Quantity: {book['quantity']}
      else:
          print("Book not found!")
 
+def sell_books():
+     book_id = input("Enter Book ID: ")
+     if book_id not in books:
+         print("Book Not Available")
+         return
+
+     quantity= int(input("Enter quantity to sell: "))
+
+     if books[book_id]["quantity"] <= quantity:
+         print("Not enough stock avalable")
+         return
+
+     books[book_id]["quantity"] -= quantity
+     price = books[book_id]["price"]
+     total_price = quantity * price
+     print(f"Book sold! Total price = {total_price}"
+
 add_books()
 view_books()
 search_books()
+sell_books()
