@@ -65,7 +65,30 @@ def sell_books():
      total_price = quantity * price
      print(f"Book sold! Total price = {total_price}"
 
-add_books()
-view_books()
-search_books()
-sell_books()
+def main():
+    while True:
+        print("""
+Bookstore Management System
+1. Add Book
+2. View Books
+3. Search Books
+4. Sell Books
+5. Exit
+""")
+        choice = input(" Enter Your Choice(1-5): ")
+        if choice == "1":
+           add_books()
+        elif choice == "2":
+           view_books()
+        elif choice == "3":
+           search_books()      
+        elif choice == "4":
+           sell_books()
+        elif choice == "5":
+           print("Thank You For Using Bookstore System")
+           break
+        else:
+           print("Invalid Choice, Try Again.")
+
+
+main()
