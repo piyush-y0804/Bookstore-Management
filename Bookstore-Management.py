@@ -18,3 +18,22 @@ def add_books():
     }
      
      print("Book Added Succesfuly")
+
+def view_books():
+     if not books:
+         print("No books available")
+         return
+
+     print("\nAvailable Books")
+     for book_id, details in books.items():
+         print(f"""
+Book ID: {book_id}
+Title: {details['title']}
+Author: {details['author']}
+Price: {details['price']}
+Quantity: {details['quantity']}
+----------------------------
+""")
+         
+add_books()
+view_books()
